@@ -22,9 +22,12 @@ public class ProductPanel extends JPanel implements ActionListener {
     public ProductPanel(JFrame owner) {
         this.owner = owner;
         setLayout(null);
+        setBackground(Theme.BG);
         JLabel lblProductManagement = new JLabel("Product Management");
         lblProductManagement.setBounds(20, 10, 250, 30);
         add(lblProductManagement);
+        lblProductManagement.setFont(lblProductManagement.getFont().deriveFont(java.awt.Font.BOLD, 14f));
+        lblProductManagement.setForeground(Theme.DARK_RED);
 
         lblTotal = new JLabel("Total Products: 0");
         lblTotal.setBounds(20, 45, 200, 30);
@@ -49,6 +52,9 @@ public class ProductPanel extends JPanel implements ActionListener {
         btnDelete = new JButton("Delete");
         btnDelete.setBounds(260, 135, 100, 30);
         add(btnDelete);
+        Theme.addButton(btnAdd);        // blue
+        Theme.updateButton(btnUpdate);  // green
+        Theme.deleteButton(btnDelete); 
 
         String[] columns = {
             "ID", "Product Name", "Category",
@@ -107,7 +113,8 @@ public class ProductPanel extends JPanel implements ActionListener {
                         : value == null ? "" : value.toString());
                 }
             });
-
+        
+        Theme.styleTable(tblProducts);
         JScrollPane scrollPane = new JScrollPane(tblProducts);
         scrollPane.setBounds(20, 185, 730, 335);
         add(scrollPane);
