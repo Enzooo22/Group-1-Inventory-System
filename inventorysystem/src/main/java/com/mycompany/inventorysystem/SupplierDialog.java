@@ -17,6 +17,7 @@ public class SupplierDialog extends JDialog {
         boolean updating = supplier != null;
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setLayout(null);
+        getContentPane().setBackground(Theme.BG);
         for (int i = 0; i < fields.length; i++) {
             JLabel label = new JLabel(labels[i] + (i < 2 ? " *:" : ":"));
             label.setBounds(20, 20 + i * 42, 140, 30);
@@ -37,6 +38,10 @@ public class SupplierDialog extends JDialog {
         cancel.setBounds(340, 310, 120, 32);
         add(cancel);
         cancel.addActionListener(e -> dispose());
+         if (updating)
+         Theme.updateButton(save);
+         else Theme.addButton(save);
+         Theme.themeButton(cancel);
         save.addActionListener(e -> {
             String[] values = new String[6];
             int[] limits = {20, 150, 100, 30, 150, 255};
