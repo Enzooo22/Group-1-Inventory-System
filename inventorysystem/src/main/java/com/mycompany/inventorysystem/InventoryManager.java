@@ -1,3 +1,4 @@
+
 package com.mycompany.inventorysystem;
 
 import java.sql.Connection;
@@ -8,16 +9,24 @@ import java.util.LinkedList;
 
 public class InventoryManager {
 
-    private LinkedList<Product> products = new LinkedList<>();
-    private ProductHashMap productMap = new ProductHashMap();
+    private final LinkedList<Product> products = new LinkedList<>();
+    private final ProductHashMap productMap = new ProductHashMap();
+    private final ProductBST productBST = new ProductBST();
 
-    
     public LinkedList<Product> getProducts() {
         return new LinkedList<>(products);
     }
 
     public Product getProductById(long productId) {
         return productMap.getProduct(productId);
+    }
+
+    public LinkedList<Product> getProductsByCategory(String category) {
+        return productBST.searchByCategory(category);
+    }
+
+    public LinkedList<Product> getProductsSortedByCategory() {
+        return productBST.getAllProductsInOrder();
     }
 
     public void loadProducts() throws SQLException {
@@ -49,15 +58,16 @@ public class InventoryManager {
 
         products.clear();
         productMap.clear();
+        productBST.clear();
 
         products.addAll(loaded);
 
         for (Product product : loaded) {
             productMap.addProduct(product);
+            productBST.insert(product);
         }
     }
 
-   
     public boolean addProduct(Product product) throws SQLException {
 
         if (productMap.containsProduct(product.getProductId())) {
@@ -101,11 +111,11 @@ public class InventoryManager {
 
         products.add(product);
         productMap.addProduct(product);
+        productBST.insert(product);
 
         return true;
     }
 
-   
     public boolean updateProduct(Product product) throws SQLException {
 
         String sql = "UPDATE products SET " +
@@ -130,11 +140,27 @@ public class InventoryManager {
             }
         }
 
+        Product oldProduct = productMap.getProduct(product.getProductId());
+
+        if (oldProduct != null) {
+            productBST.removeProduct(
+                oldProduct.getProductId(),
+                oldProduct.getCategory()
+            );
+        }
+
+        boolean found = false;
+
         for (int i = 0; i < products.size(); i++) {
             if (products.get(i).getProductId() == product.getProductId()) {
                 products.set(i, product);
+                found = true;
                 break;
             }
+        }
+
+        if (!found) {
+            products.add(product);
         }
 
         if (productMap.containsProduct(product.getProductId())) {
@@ -143,13 +169,24 @@ public class InventoryManager {
             productMap.addProduct(product);
         }
 
+        productBST.insert(product);
+
         return true;
     }
 
-    
     public boolean deleteProduct(long id) throws SQLException {
 
         String sql = "DELETE FROM products WHERE product_id = ?";
+        Product oldProduct = productMap.getProduct(id);
+
+        if (oldProduct == null) {
+            for (Product product : products) {
+                if (product.getProductId() == id) {
+                    oldProduct = product;
+                    break;
+                }
+            }
+        }
 
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -170,10 +207,16 @@ public class InventoryManager {
 
         productMap.removeProduct(id);
 
+        if (oldProduct != null) {
+            productBST.removeProduct(
+                oldProduct.getProductId(),
+                oldProduct.getCategory()
+            );
+        }
+
         return true;
     }
 
-    
     private void requireSupplier(Connection con, Long supplierId)
             throws SQLException {
 
