@@ -33,11 +33,11 @@ public class Main extends JFrame implements ActionListener {
     }
 
  
-        lblTitle = new JLabel("INVENTORY MANAGEMENT SYSTEM");
-        lblTitle.setBounds(250, 15, 400, 30);
+        lblTitle = new JLabel("INVENTORY MANAGEMENT SYSTEM", SwingConstants.CENTER);
+        lblTitle.setBounds(0, 15, 1000, 30);
         add(lblTitle);
-        lblTitle.setFont(lblTitle.getFont().deriveFont(java.awt.Font.BOLD, 16f));
-            lblTitle.setForeground(Theme.DARK_RED);
+        lblTitle.setFont(lblTitle.getFont().deriveFont(java.awt.Font.BOLD, 18f));
+        lblTitle.setForeground(Theme.DARK_RED);
 
 
         sidebar = new JPanel();

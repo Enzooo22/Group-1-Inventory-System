@@ -31,30 +31,32 @@ public class ProductPanel extends JPanel implements ActionListener {
 
         lblTotal = new JLabel("Total Products: 0");
         lblTotal.setBounds(20, 45, 200, 30);
+        lblTotal.setFont(lblTotal.getFont().deriveFont(java.awt.Font.BOLD, 12f));
         add(lblTotal);
 
-        txtSearch = new JTextField();
-        txtSearch.setBounds(20, 90, 300, 30);
-        txtSearch.setToolTipText("Search by Product ID or Product Name");
-        add(txtSearch);
-        JLabel searchLabel = new JLabel("Search by ID or name");
-        searchLabel.setBounds(335, 90, 200, 30);
-        add(searchLabel);
-
         btnAdd = new JButton("Add Product");
-        btnAdd.setBounds(20, 135, 120, 30);
+        btnAdd.setBounds(20, 90, 120, 30);
         add(btnAdd);
 
         btnUpdate = new JButton("Update");
-        btnUpdate.setBounds(150, 135, 100, 30);
+        btnUpdate.setBounds(150, 90, 100, 30);
         add(btnUpdate);
 
         btnDelete = new JButton("Delete");
-        btnDelete.setBounds(260, 135, 100, 30);
+        btnDelete.setBounds(260, 90, 100, 30);
         add(btnDelete);
-        Theme.addButton(btnAdd);        // blue
-        Theme.updateButton(btnUpdate);  // green
-        Theme.deleteButton(btnDelete); 
+        Theme.addButton(btnAdd);
+        Theme.updateButton(btnUpdate);
+        Theme.deleteButton(btnDelete);
+
+        JLabel searchLabel = new JLabel("Search:");
+        searchLabel.setBounds(435, 90, 55, 30);
+        searchLabel.setFont(searchLabel.getFont().deriveFont(java.awt.Font.BOLD, 12f));
+        add(searchLabel);
+        txtSearch = new JTextField();
+        txtSearch.setBounds(495, 90, 255, 30);
+        txtSearch.setToolTipText("Search by Product ID or Product Name");
+        add(txtSearch);
 
         String[] columns = {
             "ID", "Product Name", "Category",
@@ -116,7 +118,7 @@ public class ProductPanel extends JPanel implements ActionListener {
         
         Theme.styleTable(tblProducts);
         JScrollPane scrollPane = new JScrollPane(tblProducts);
-        scrollPane.setBounds(20, 185, 730, 335);
+        scrollPane.setBounds(20, 135, 730, 385);
         add(scrollPane);
 
         btnAdd.addActionListener(this);

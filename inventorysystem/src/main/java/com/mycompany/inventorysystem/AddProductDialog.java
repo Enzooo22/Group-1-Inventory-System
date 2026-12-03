@@ -47,6 +47,7 @@ public class AddProductDialog extends JDialog {
         addField("Product Name", txtName, 1);
         JLabel categoryLabel = new JLabel("Category:");
         categoryLabel.setBounds(16, 100, 180, 30);
+        categoryLabel.setFont(categoryLabel.getFont().deriveFont(java.awt.Font.BOLD, 12f));
         categoryLabel.setLabelFor(categoryBox);
         add(categoryLabel);
         categoryBox.setBounds(206, 100, 260, 30);
@@ -60,6 +61,7 @@ public class AddProductDialog extends JDialog {
         addField("Price", txtPrice, 4);
 
         pesoLabel.setBounds(206, 180, 20, 30);
+        pesoLabel.setFont(pesoLabel.getFont().deriveFont(java.awt.Font.BOLD, 12f));
         add(pesoLabel);
         addField("Supplier ID", txtSupplierID, 5);
 
@@ -104,6 +106,7 @@ public class AddProductDialog extends JDialog {
         JLabel fieldLabel = new JLabel(label + ":");
         fieldLabels[row] = fieldLabel;
         fieldLabel.setBounds(16, 20 + row * 40, 180, 30);
+        fieldLabel.setFont(fieldLabel.getFont().deriveFont(java.awt.Font.BOLD, 12f));
         fieldLabel.setLabelFor(field);
         add(fieldLabel);
         field.setBounds(206, 20 + row * 40, 260, 30);

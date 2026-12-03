@@ -28,44 +28,49 @@ public class Reports extends JFrame {
         setTitle("Inventory Reports");
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setLayout(null);
-        setSize(1050, 740);
+        setSize(1000, 650);
         setResizable(false);
         getContentPane().setBackground(Theme.BG);
 
 
+        JButton back = new JButton("Back");
+        back.setBounds(20, 15, 100, 30);
+        Theme.themeButton(back);
+        back.addActionListener(e -> dispose());
+        add(back);
         JLabel title = new JLabel("LOW-STOCK AND RESTOCK REPORTS", SwingConstants.CENTER);
         title.setForeground(Theme.DARK_RED);
         title.setFont(new Font("Arial", Font.BOLD, 18));
-        title.setBounds(250, 15, 600, 30);
+        title.setBounds(200, 15, 600, 30);
         add(title);
         JButton refresh = new JButton("Refresh");
-        refresh.setBounds(890, 15, 120, 30);
+        refresh.setBounds(840, 15, 120, 30);
         Theme.themeButton(refresh);
         refresh.addActionListener(e -> loadReports());
         add(refresh);
 
         JLabel lowStockTitle = new JLabel("Low Stock: 1-10 units | Out of Stock: 0 units");
-        lowStockTitle.setBounds(20, 60, 900, 25);
+        lowStockTitle.setBounds(20, 55, 900, 22);
         lowStockTitle.setFont(new Font("Arial", Font.BOLD, 12));
         add(lowStockTitle);
         lowStockModel = createModel(new String[]{"Product ID", "Product Name", "Category",
             "Quantity", "Supplier ID", "Stock Status"});
-        addTable(lowStockModel, 90, 210);
-        lowStockMessage.setBounds(20, 305, 990, 25);
+        addTable(lowStockModel, 82, 185);
+        lowStockMessage.setBounds(20, 272, 940, 22);
         lowStockMessage.setFont(new Font("Arial", Font.BOLD, 13));
         add(lowStockMessage);
 
         JLabel restockTitle = new JLabel("Restock Report: products below 20 units | Suggested quantity = 20 - current quantity");
-        restockTitle.setBounds(20, 350, 990, 25);
+        restockTitle.setBounds(20, 305, 940, 22);
         restockTitle.setFont(new Font("Arial", Font.BOLD, 13));
         add(restockTitle);
         restockModel = createModel(new String[]{"Product ID", "Product Name", "Category",
             "Quantity", "Supplier ID", "Stock Status", "Suggested Restock Quantity"});
-        addTable(restockModel, 380, 230);
-        restockMessage.setBounds(20, 615, 990, 25);
+        addTable(restockModel, 332, 200);
+        restockMessage.setBounds(20, 537, 940, 22);
         restockMessage.setFont(new Font("Arial", Font.BOLD, 13));
         add(restockMessage);
-        refreshMessage.setBounds(20, 655, 990, 25);
+        refreshMessage.setBounds(20, 565, 940, 22);
         refreshMessage.setFont(new Font("Arial", Font.BOLD, 13));
         add(refreshMessage);
 
@@ -96,22 +101,39 @@ public class Reports extends JFrame {
 
     private void addTable(DefaultTableModel model, int y, int height) {
         JTable table = new JTable(model);
-        table.setForeground(Color.BLACK);
-        table.setBackground(Color.WHITE);
-        table.getTableHeader().setBackground(Theme.DARK_RED);
-        table.getTableHeader().setForeground(Color.WHITE);
-        table.setSelectionBackground(new Color(255, 205, 210));
-        table.setSelectionForeground(Color.BLACK);
-        table.setGridColor(new Color(240, 180, 180));
+        Theme.styleTable(table);
         table.setAutoCreateRowSorter(true);
         table.getColumnModel().getColumn(1).setPreferredWidth(170);
         table.getColumnModel().getColumn(2).setPreferredWidth(150);
         table.getColumnModel().getColumn(5).setPreferredWidth(125);
+        table.getColumnModel().getColumn(5).setCellRenderer(
+            new javax.swing.table.DefaultTableCellRenderer() {
+                @Override
+                public java.awt.Component getTableCellRendererComponent(JTable t, Object value,
+                        boolean isSelected, boolean hasFocus, int row, int col) {
+                    java.awt.Component c = super.getTableCellRendererComponent(
+                        t, value, isSelected, hasFocus, row, col);
+                    c.setFont(c.getFont().deriveFont(Font.BOLD));
+                    if (!isSelected) {
+                        String status = value == null ? "" : value.toString();
+                        if ("Out of Stock".equals(status)) {
+                            c.setForeground(new Color(198, 40, 40));
+                        } else if ("Low Stock".equals(status)) {
+                            c.setForeground(new Color(180, 83, 9));
+                        } else if ("Below Target".equals(status)) {
+                            c.setForeground(new Color(21, 101, 192));
+                        } else {
+                            c.setForeground(Color.BLACK);
+                        }
+                    }
+                    return c;
+                }
+            });
         if (model.getColumnCount() == 7) {
             table.getColumnModel().getColumn(6).setPreferredWidth(200);
         }
         JScrollPane scrollPane = new JScrollPane(table);
-        scrollPane.setBounds(20, y, 990, height);
+        scrollPane.setBounds(20, y, 940, height);
         add(scrollPane);
     }
 

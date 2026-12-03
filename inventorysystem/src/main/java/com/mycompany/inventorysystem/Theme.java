@@ -17,16 +17,16 @@ public final class Theme {
     private Theme() {}
 
     
-    public static final Color BG = new Color(236, 236, 238);
-    public static final Color PANEL = new Color(222, 222, 226);
+    public static final Color BG = new Color(218, 222, 228);
+    public static final Color PANEL = new Color(198, 204, 212);
 
     
-    public static final Color DARK_RED = new Color(128, 24, 32);
+    public static final Color DARK_RED = new Color(122, 22, 34);
 
     
-    public static final Color ADD_BLUE = new Color(25, 118, 210);
-    public static final Color UPDATE_GREEN = new Color(46, 125, 50);
-    public static final Color DELETE_RED = new Color(211, 47, 47);
+    public static final Color ADD_BLUE = new Color(21, 101, 192);
+    public static final Color UPDATE_GREEN = new Color(34, 118, 56);
+    public static final Color DELETE_RED = new Color(198, 40, 40);
 
     public static void addButton(JButton b)    { style(b, ADD_BLUE); }
     public static void updateButton(JButton b) { style(b, UPDATE_GREEN); }
@@ -34,6 +34,11 @@ public final class Theme {
     public static void themeButton(JButton b)  { style(b, DARK_RED); }
 
     public static void styleTable(JTable table) {
+        table.setBackground(Color.WHITE);
+        table.setForeground(new Color(28, 32, 38));
+        table.setFillsViewportHeight(true);
+        table.setRowHeight(26);
+        table.setGridColor(new Color(210, 215, 222));
         table.getTableHeader().setBackground(DARK_RED);
         table.getTableHeader().setForeground(Color.WHITE);
         table.getTableHeader().setFont(table.getTableHeader().getFont().deriveFont(Font.BOLD));
