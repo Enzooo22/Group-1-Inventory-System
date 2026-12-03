@@ -21,6 +21,7 @@ public class SupplierDialog extends JDialog {
         for (int i = 0; i < fields.length; i++) {
             JLabel label = new JLabel(labels[i] + (i < 2 ? " *:" : ":"));
             label.setBounds(20, 20 + i * 42, 140, 30);
+            label.setFont(label.getFont().deriveFont(java.awt.Font.BOLD, 12f));
             fields[i] = new JTextField(updating ? supplier[i] : "");
             fields[i].setBounds(165, 20 + i * 42, 295, 30);
             label.setLabelFor(fields[i]);

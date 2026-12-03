@@ -24,7 +24,7 @@ public class SupplierManagement extends JFrame
     SupplierManagement() {
 
         setTitle("Supplier Management");
-        setSize(950, 600);
+        setSize(1000, 650);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setLayout(null);
         setResizable(false);
@@ -39,40 +39,34 @@ public class SupplierManagement extends JFrame
         lblTitle.setForeground(Theme.DARK_RED);
         add(lblTitle);
 
-        txtSearch = new JTextField();
-        txtSearch.setBounds(30, 80, 250, 30);
-        add(txtSearch);
-        txtSearch.setToolTipText("Search by Supplier ID or Supplier Name");
-        JLabel searchLabel = new JLabel("Search by Supplier ID or Name");
-        searchLabel.setBounds(300, 80, 300, 30);
-        searchLabel.setFont(new Font("Arial", Font.BOLD, 16));
-        add(searchLabel);
-
         btnAdd = new JButton("Add Supplier");
-        btnAdd.setBounds(30, 130, 130, 30);
-        btnAdd.setBackground(red);
-        btnAdd.setForeground(Color.WHITE);
+        btnAdd.setBounds(30, 80, 130, 30);
         add(btnAdd);
 
         btnUpdate = new JButton("Update");
-        btnUpdate.setBounds(170, 130, 100, 30);
-        btnUpdate.setBackground(red);
-        btnUpdate.setForeground(Color.WHITE);
+        btnUpdate.setBounds(170, 80, 100, 30);
         add(btnUpdate);
 
         btnDelete = new JButton("Delete");
-        btnDelete.setBounds(280, 130, 100, 30);
-        btnDelete.setBackground(red);
-        btnDelete.setForeground(Color.WHITE);
+        btnDelete.setBounds(280, 80, 100, 30);
         add(btnDelete);
 
+        JLabel searchLabel = new JLabel("Search:");
+        searchLabel.setBounds(590, 80, 55, 30);
+        searchLabel.setFont(searchLabel.getFont().deriveFont(Font.BOLD, 12f));
+        add(searchLabel);
+        txtSearch = new JTextField();
+        txtSearch.setBounds(650, 80, 300, 30);
+        add(txtSearch);
+        txtSearch.setToolTipText("Search by Supplier ID or Supplier Name");
+
         btnBack = new JButton("Back");
-        btnBack.setBounds(800, 130, 100, 30);
+        btnBack.setBounds(30, 20, 100, 30);
         add(btnBack);
-        Theme.addButton(btnAdd);        // blue
-        Theme.updateButton(btnUpdate);  // green
-        Theme.deleteButton(btnDelete);  // red
-        Theme.themeButton(btnBack); 
+        Theme.addButton(btnAdd);
+        Theme.updateButton(btnUpdate);
+        Theme.deleteButton(btnDelete);
+        Theme.themeButton(btnBack);
 
         String[] columns = {
             "Supplier ID",
@@ -92,13 +86,7 @@ public class SupplierManagement extends JFrame
             }
         };
         tblSuppliers = new JTable(model);
-        tblSuppliers.setForeground(Color.BLACK);
-        tblSuppliers.setBackground(Color.WHITE);
-        tblSuppliers.getTableHeader().setBackground(Theme.DARK_RED);
-        tblSuppliers.getTableHeader().setForeground(Color.WHITE);
-        tblSuppliers.setSelectionBackground(softRed);
-        tblSuppliers.setSelectionForeground(Color.BLACK);
-        tblSuppliers.setGridColor(new Color(240, 180, 180));
+        Theme.styleTable(tblSuppliers);
         tblSuppliers.setShowGrid(true);
         sorter = new javax.swing.table.TableRowSorter<>(model);
         sorter.setSortsOnUpdates(true);
@@ -112,9 +100,9 @@ public class SupplierManagement extends JFrame
         JScrollPane scrollPane =
         new JScrollPane(tblSuppliers);
 
-        scrollPane.setBounds(30, 190, 870, 330);
+        scrollPane.setBounds(30, 130, 920, 450);
         scrollPane.getViewport().setBackground(Color.WHITE);
-        scrollPane.setBorder(BorderFactory.createLineBorder(softRed, 1));
+        scrollPane.setBorder(BorderFactory.createLineBorder(new Color(210, 215, 222), 1));
         add(scrollPane);
 
         btnAdd.addActionListener(this);

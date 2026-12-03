@@ -29,6 +29,7 @@ public class Login extends JFrame implements ActionListener {
 
         lblUsername = new JLabel("Username:");
         lblUsername.setBounds(40, 80, 100, 25);
+        lblUsername.setFont(lblUsername.getFont().deriveFont(java.awt.Font.BOLD, 12f));
         add(lblUsername);
 
         txtUsername = new JTextField();
@@ -37,6 +38,7 @@ public class Login extends JFrame implements ActionListener {
 
         lblPassword = new JLabel("Password:");
         lblPassword.setBounds(40, 120, 100, 25);
+        lblPassword.setFont(lblPassword.getFont().deriveFont(java.awt.Font.BOLD, 12f));
         add(lblPassword);
 
         txtPassword = new JPasswordField();
