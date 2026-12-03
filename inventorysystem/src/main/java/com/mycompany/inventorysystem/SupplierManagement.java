@@ -28,7 +28,7 @@ public class SupplierManagement extends JFrame
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setLayout(null);
         setResizable(false);
-        getContentPane().setBackground(new Color(255, 241, 242));
+        getContentPane().setBackground(Theme.BG);
 
         Color red = new Color(255, 120, 120);
         Color softRed = new Color(255, 205, 210);
@@ -36,6 +36,7 @@ public class SupplierManagement extends JFrame
         lblTitle = new JLabel("SUPPLIER MANAGEMENT", SwingConstants.CENTER);
         lblTitle.setBounds(350, 20, 300, 30);
         lblTitle.setFont(new Font("Arial", Font.BOLD, 20));
+        lblTitle.setForeground(Theme.DARK_RED);
         add(lblTitle);
 
         txtSearch = new JTextField();
@@ -67,9 +68,11 @@ public class SupplierManagement extends JFrame
 
         btnBack = new JButton("Back");
         btnBack.setBounds(800, 130, 100, 30);
-        btnBack.setBackground(red);
-        btnBack.setForeground(Color.WHITE);
         add(btnBack);
+        Theme.addButton(btnAdd);        // blue
+        Theme.updateButton(btnUpdate);  // green
+        Theme.deleteButton(btnDelete);  // red
+        Theme.themeButton(btnBack); 
 
         String[] columns = {
             "Supplier ID",
@@ -91,7 +94,7 @@ public class SupplierManagement extends JFrame
         tblSuppliers = new JTable(model);
         tblSuppliers.setForeground(Color.BLACK);
         tblSuppliers.setBackground(Color.WHITE);
-        tblSuppliers.getTableHeader().setBackground(new Color(198, 40, 40));
+        tblSuppliers.getTableHeader().setBackground(Theme.DARK_RED);
         tblSuppliers.getTableHeader().setForeground(Color.WHITE);
         tblSuppliers.setSelectionBackground(softRed);
         tblSuppliers.setSelectionForeground(Color.BLACK);

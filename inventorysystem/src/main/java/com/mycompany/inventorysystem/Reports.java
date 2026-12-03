@@ -30,15 +30,17 @@ public class Reports extends JFrame {
         setLayout(null);
         setSize(1050, 740);
         setResizable(false);
+        getContentPane().setBackground(Theme.BG);
+
 
         JLabel title = new JLabel("LOW-STOCK AND RESTOCK REPORTS", SwingConstants.CENTER);
+        title.setForeground(Theme.DARK_RED);
         title.setFont(new Font("Arial", Font.BOLD, 18));
         title.setBounds(250, 15, 600, 30);
         add(title);
         JButton refresh = new JButton("Refresh");
         refresh.setBounds(890, 15, 120, 30);
-        refresh.setBackground(new Color(255, 120, 120));
-        refresh.setForeground(new Color(35, 35, 35));
+        Theme.themeButton(refresh);
         refresh.addActionListener(e -> loadReports());
         add(refresh);
 
@@ -96,7 +98,7 @@ public class Reports extends JFrame {
         JTable table = new JTable(model);
         table.setForeground(Color.BLACK);
         table.setBackground(Color.WHITE);
-        table.getTableHeader().setBackground(new Color(198, 40, 40));
+        table.getTableHeader().setBackground(Theme.DARK_RED);
         table.getTableHeader().setForeground(Color.WHITE);
         table.setSelectionBackground(new Color(255, 205, 210));
         table.setSelectionForeground(Color.BLACK);

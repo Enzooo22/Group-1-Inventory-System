@@ -42,6 +42,7 @@ public class AddProductDialog extends JDialog {
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
 
         setLayout(null);
+        getContentPane().setBackground(Theme.BG);
         addField("Product ID", txtID, 0);
         addField("Product Name", txtName, 1);
         JLabel categoryLabel = new JLabel("Category:");
@@ -69,6 +70,9 @@ public class AddProductDialog extends JDialog {
         btnSave.addActionListener(e -> saveProduct(saver));
         btnCancel.addActionListener(e -> dispose());
         getRootPane().setDefaultButton(btnSave);
+         if (updating) Theme.updateButton(btnSave); 
+         else Theme.addButton(btnSave);
+         Theme.themeButton(btnCancel);
         if (updating) {
             txtID.setText(product[0]);
             txtID.setEditable(false);

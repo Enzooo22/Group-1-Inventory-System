@@ -21,6 +21,7 @@ public class Login extends JFrame implements ActionListener {
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLayout(null);
         setResizable(false);
+        getContentPane().setBackground(Theme.BG);
 
         lblTitle = new JLabel("INVENTORY SYSTEM LOGIN");
         lblTitle.setBounds(80, 25, 250, 30);
@@ -49,6 +50,10 @@ public class Login extends JFrame implements ActionListener {
         btnClear = new JButton("Clear");
         btnClear.setBounds(200, 180, 100, 30);
         add(btnClear);
+        Theme.themeButton(btnLogin);
+        Theme.themeButton(btnClear);
+        lblTitle.setForeground(Theme.DARK_RED);
+        lblTitle.setFont(lblTitle.getFont().deriveFont(java.awt.Font.BOLD, 14f));
 
         btnLogin.addActionListener(this);
         btnClear.addActionListener(this);

@@ -16,6 +16,7 @@ public class Main extends JFrame implements ActionListener {
         setSize(1000, 650);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLayout(null);
+        getContentPane().setBackground(Theme.BG);
 
     // TEST DATABASE CONNECTION
     try (java.sql.Connection con =
@@ -35,9 +36,13 @@ public class Main extends JFrame implements ActionListener {
         lblTitle = new JLabel("INVENTORY MANAGEMENT SYSTEM");
         lblTitle.setBounds(250, 15, 400, 30);
         add(lblTitle);
+        lblTitle.setFont(lblTitle.getFont().deriveFont(java.awt.Font.BOLD, 16f));
+            lblTitle.setForeground(Theme.DARK_RED);
+
 
         sidebar = new JPanel();
         sidebar.setLayout(null);
+        sidebar.setBackground(Theme.PANEL);
         sidebar.setBounds(10, 60, 180, 540);
         add(sidebar);
 
@@ -56,7 +61,10 @@ public class Main extends JFrame implements ActionListener {
         productPanel = new ProductPanel(this);
         productPanel.setBounds(200, 60, 770, 540);
         add(productPanel);
-
+        
+        Theme.themeButton(btnSuppliers);
+        Theme.themeButton(btnReports);
+        Theme.themeButton(btnLogout);
         btnSuppliers.addActionListener(this);
         btnReports.addActionListener(this);
         btnLogout.addActionListener(this);
